@@ -1,0 +1,28 @@
+{
+  "n_patients": 5000,
+  "seed": 42,
+  "event_rate": 0.7084,
+  "median_followup_months": 43.365,
+  "weibull_shape": 1.4,
+  "frailty_sigma": 0.48,
+  "hazard_ratios": {
+    "stage_II": 1.55,
+    "stage_III": 2.3,
+    "stage_IV": 3.5,
+    "grade_2": 1.15,
+    "grade_3": 1.45,
+    "grade_4": 1.75,
+    "positive_margins": 1.8,
+    "age_per_decade_over_62": 1.18,
+    "kps_per_10_below_90": 1.16,
+    "charlson_per_point": 1.11,
+    "tumor_size_per_cm_over_3": 1.06,
+    "lymph_nodes_per_node": 1.05,
+    "male_sex": 1.1,
+    "er_positive_breast": 0.75,
+    "her2_positive_breast": 1.25,
+    "treatment_surgery": 0.55,
+    "treatment_chemo": 0.8,
+    "treatment_radiation": 0.9
+  }
+}

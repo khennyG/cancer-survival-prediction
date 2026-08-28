@@ -1,0 +1,246 @@
+{
+  "version": "v20260828_142302",
+  "trained_at": "2026-08-28T14:25:59",
+  "runtime_seconds": 177.5,
+  "n_patients": 5000,
+  "splits": {
+    "train": 3000,
+    "val": 1000,
+    "test": 1000
+  },
+  "event_rate": 0.7084,
+  "n_features": 105,
+  "nlp": {
+    "enabled": true,
+    "backend": "biobert",
+    "n_features": 65,
+    "pca_explained_variance": 0.8516
+  },
+  "test_c_index": {
+    "cox": 0.7464,
+    "xgboost": 0.7411,
+    "deepsurv": 0.7438,
+    "ensemble": 0.7464
+  },
+  "test_c_index_ci": {
+    "cox": {
+      "point": 0.7464,
+      "lo": 0.7277,
+      "hi": 0.7653
+    },
+    "xgboost": {
+      "point": 0.7411,
+      "lo": 0.7214,
+      "hi": 0.7597
+    },
+    "deepsurv": {
+      "point": 0.7438,
+      "lo": 0.7245,
+      "hi": 0.7625
+    },
+    "ensemble": {
+      "point": 0.7464,
+      "lo": 0.7279,
+      "hi": 0.7648
+    }
+  },
+  "comparison_table": [
+    {
+      "model": "cox",
+      "c_index": 0.7464,
+      "auc_12m": 0.8263,
+      "auc_36m": 0.8127,
+      "auc_60m": 0.8119,
+      "brier_12m": 0.0945,
+      "brier_36m": 0.1656,
+      "brier_60m": 0.1757,
+      "ibs": 0.1454
+    },
+    {
+      "model": "xgboost",
+      "c_index": 0.7411,
+      "auc_12m": 0.8218,
+      "auc_36m": 0.8072,
+      "auc_60m": 0.8033,
+      "brier_12m": 0.1223,
+      "brier_36m": 0.1874,
+      "brier_60m": 0.2003,
+      "ibs": 0.178
+    },
+    {
+      "model": "deepsurv",
+      "c_index": 0.7438,
+      "auc_12m": 0.823,
+      "auc_36m": 0.8115,
+      "auc_60m": 0.8099,
+      "brier_12m": 0.0959,
+      "brier_36m": 0.1656,
+      "brier_60m": 0.1765,
+      "ibs": 0.1466
+    },
+    {
+      "model": "ensemble",
+      "c_index": 0.7464,
+      "auc_12m": 0.8265,
+      "auc_36m": 0.8131,
+      "auc_60m": 0.8111,
+      "brier_12m": 0.0966,
+      "brier_36m": 0.1672,
+      "brier_60m": 0.1765,
+      "ibs": 0.1471
+    }
+  ],
+  "xgb_distribution_comparison": {
+    "normal": 0.7336,
+    "logistic": 0.7287,
+    "extreme": 0.7389
+  },
+  "xgb_best_params": {
+    "aft_loss_distribution": "logistic",
+    "aft_loss_distribution_scale": 1.9145544397322354,
+    "max_depth": 7,
+    "learning_rate": 0.012878853683562147,
+    "min_child_weight": 10.043859376363999,
+    "subsample": 0.8846360960693924,
+    "colsample_bytree": 0.8249631588368523,
+    "reg_alpha": 5.615963497483049,
+    "reg_lambda": 0.0041817223657307995
+  },
+  "ensemble_weights": {
+    "cox": 0.7,
+    "xgboost": 0.25,
+    "deepsurv": 0.05
+  },
+  "ensemble_val_c_index": 0.7489,
+  "ablation": {
+    "cox": {
+      "clinical_only": 0.7371,
+      "with_notes": 0.7464
+    },
+    "xgboost_untuned": {
+      "clinical_only": 0.7293,
+      "with_notes": 0.7417
+    }
+  },
+  "risk_cutpoints": [
+    0.497403,
+    0.798551
+  ],
+  "risk_groups": [
+    {
+      "group": "Low risk",
+      "n": 524,
+      "events": 286,
+      "median_os_months": 96.7,
+      "median_ci_low": 84.88,
+      "median_ci_high": 107.99,
+      "surv_12m": 0.957344477,
+      "surv_36m": 0.8069541649,
+      "surv_60m": 0.6706608664
+    },
+    {
+      "group": "Intermediate risk",
+      "n": 281,
+      "events": 232,
+      "median_os_months": 39.41,
+      "median_ci_low": 34.39,
+      "median_ci_high": 44.36,
+      "surv_12m": 0.8765097243,
+      "surv_36m": 0.5406293759,
+      "surv_60m": 0.3193258066
+    },
+    {
+      "group": "High risk",
+      "n": 195,
+      "events": 190,
+      "median_os_months": 13.12,
+      "median_ci_low": 10.97,
+      "median_ci_high": 16.26,
+      "surv_12m": 0.5324078832,
+      "surv_36m": 0.1265127643,
+      "surv_60m": 0.0571064561
+    }
+  ],
+  "logrank": {
+    "overall_chi2": 582.297356,
+    "overall_p": 3.59530502411353e-127,
+    "p_0_vs_1": 8.598408757374288e-35,
+    "p_1_vs_2": 1.8483856093500955e-30
+  },
+  "ph_check": [
+    {
+      "covariate": "cancer_type_breast",
+      "test_statistic": 0.0006330978,
+      "p": 0.9799261973,
+      "-log2(p)": 0.0292549976
+    },
+    {
+      "covariate": "cancer_type_colorectal",
+      "test_statistic": 0.9202880801,
+      "p": 0.3373993432,
+      "-log2(p)": 1.5674709296
+    },
+    {
+      "covariate": "cancer_type_lung",
+      "test_statistic": 0.3451481875,
+      "p": 0.5568725575,
+      "-log2(p)": 0.8445808959
+    },
+    {
+      "covariate": "cancer_type_pancreatic",
+      "test_statistic": 0.7903213937,
+      "p": 0.3740029608,
+      "-log2(p)": 1.4188784036
+    },
+    {
+      "covariate": "cancer_type_prostate",
+      "test_statistic": 0.0445973468,
+      "p": 0.8327461618,
+      "-log2(p)": 0.2640512955
+    },
+    {
+      "covariate": "her2_status",
+      "test_statistic": 1.3384888283,
+      "p": 0.2473006423,
+      "-log2(p)": 2.0156621082
+    },
+    {
+      "covariate": "margin_status",
+      "test_statistic": 0.2489542189,
+      "p": 0.6178124085,
+      "-log2(p)": 0.6947592478
+    },
+    {
+      "covariate": "nlp_decline_tone",
+      "test_statistic": 0.3292314592,
+      "p": 0.5661119835,
+      "-log2(p)": 0.8208406318
+    },
+    {
+      "covariate": "nlp_robust_tone",
+      "test_statistic": 4.1090040641,
+      "p": 0.0426554744,
+      "-log2(p)": 4.5511252823
+    },
+    {
+      "covariate": "note_pc_44",
+      "test_statistic": 1.9302144867,
+      "p": 0.1647349809,
+      "-log2(p)": 2.6017811561
+    },
+    {
+      "covariate": "note_pc_45",
+      "test_statistic": 0.3037480003,
+      "p": 0.581542246,
+      "-log2(p)": 0.7820440952
+    },
+    {
+      "covariate": "treatment_surgery",
+      "test_statistic": 0.1044341944,
+      "p": 0.746571953,
+      "-log2(p)": 0.4216467839
+    }
+  ],
+  "deepsurv_epochs": 52,
+  "deepsurv_temperature": 0.225
+}
